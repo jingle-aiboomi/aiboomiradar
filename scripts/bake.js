@@ -78,6 +78,35 @@ try {
       html = html.replace(/<a class="btn btn-line" href="#lists" id="hero-lists-btn" hidden>[^<]*<\/a>/,
         '<a class="btn btn-line" href="#lists" id="hero-lists-btn" data-list="' + esc(live[0].id) + '">' + label + '</a>');
     }
+    // rings of 25 marks around the radar, and the legend under it, drawn here so
+    // the radar sits in its final place from the first frame (lists.js only wires them up)
+    if (lists.length) {
+      const SWEEP = 5.5;
+      let svg = '';
+      lists.forEach((l, k) => {
+        const r = 54.5 + k * 4.4, isLive = l.status === 'live';
+        const cos = (l.companies || []).slice().sort((a, b) => a.name.localeCompare(b.name));
+        let marks = '';
+        for (let i = 0; i < 25; i++) {
+          const deg = i * 360 / 25 + 3, a = (deg - 90) * Math.PI / 180;
+          const x1 = Math.cos(a) * (r - 1.3), y1 = Math.sin(a) * (r - 1.3), x2 = Math.cos(a) * (r + 1.3), y2 = Math.sin(a) * (r + 1.3);
+          const nm = isLive && cos[i] ? cos[i].name : '';
+          marks += '<line x1="' + x1.toFixed(2) + '" y1="' + y1.toFixed(2) + '" x2="' + x2.toFixed(2) + '" y2="' + y2.toFixed(2) + '" style="animation-delay:' + ((deg / 360) * SWEEP).toFixed(3) + 's">' +
+                   (nm ? '<title>' + esc(nm) + ' · ' + esc(l.name) + '</title>' : '') + '</line>';
+        }
+        const ink = isLive ? (l.heroInk || '#00E64A') : '#636261';
+        svg += '<g class="rr ' + (isLive ? 'is-live' : 'is-soon') + '" style="--ink:' + esc(ink) + '" data-list="' + esc(l.id) + '"><circle r="' + r + '" class="rr-track"/><g class="rr-marks">' + marks + '</g></g>';
+      });
+      const legend = lists.map(l => {
+        const isLive = l.status === 'live', ink = isLive ? (l.heroInk || '#00E64A') : '#636261';
+        const label = '<i style="--ink:' + esc(ink) + '"></i>' + esc(l.name) + (isLive ? '' : ' <em>soon</em>');
+        return isLive ? '<a href="#lists" data-list="' + esc(l.id) + '">' + label + '</a>' : '<span>' + label + '</span>';
+      }).join('') + '<span class="rr-note">one mark per company</span>';
+      const anchor = '<div class="radar-contacts" id="radar-contacts"></div>\n        </div>';
+      if (html.includes(anchor) && !html.includes('id="radar-rings"')) {
+        html = html.replace(anchor, '<div class="radar-contacts" id="radar-contacts"></div>\n          <svg class="radar-rings" id="radar-rings" viewBox="-64 -64 128 128" aria-hidden="false">' + svg + '</svg>\n        </div>\n        <div class="rr-legend">' + legend + '</div>');
+      }
+    }
     console.log('[bake] hero lists strip: ' + lists.length + ' lists');
   } catch (e) { console.warn('[bake] lists strip skipped: ' + e.message); }
 

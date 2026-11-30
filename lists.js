@@ -131,7 +131,9 @@ function stampSVG(list, opts){
      Live lists are bright and clickable; "soon" lists are faint outlines. */
   function renderRings(){
     var radar = document.querySelector('.radar');
-    if (!radar || document.getElementById('radar-rings')) return;
+    if (!radar) return;
+    var baked = document.getElementById('radar-rings');
+    if (baked){ wireRings(baked); return; }     // drawn at build time by scripts/bake.js
     var rings = LISTS.filter(function(l){ return l.status === 'live' || l.status === 'soon'; });
     if (!rings.length) return;
     var SWEEP = 5.5;                               // seconds, matches .sweep in styles.css
@@ -175,6 +177,9 @@ function stampSVG(list, opts){
       return isLive ? '<a href="#lists" data-list="' + esc(l.id) + '">' + label + '</a>' : '<span>' + label + '</span>';
     }).join('') + '<span class="rr-note">one mark per company</span>';
     wrap.appendChild(leg);
+    wireRings(svg);
+  }
+  function wireRings(svg){
     svg.querySelectorAll('.rr.is-live').forEach(function(g){
       g.addEventListener('click', function(){
         var i = live.findIndex(function(l){ return l.id === g.getAttribute('data-list'); });
