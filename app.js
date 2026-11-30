@@ -201,7 +201,9 @@ function md(s){
 function applyContent(){
   document.querySelectorAll('[data-c]').forEach(el => {
     const v = CONTENT[el.dataset.c];
-    if (typeof v === 'string' && v.trim()) el.innerHTML = md(v);
+    if (typeof v !== 'string' || !v.trim()) return;
+    const h = md(v);
+    if (el.innerHTML !== h) el.innerHTML = h;   // already baked in at build: no repaint
   });
   document.querySelectorAll('[data-c-href]').forEach(el => {
     let v = CONTENT[el.dataset.cHref];
@@ -432,7 +434,7 @@ function render(list){
   const shownList = filtered ? list : list.slice(0, state.shown);
   grid.innerHTML = shownList.map(c => `
     <button class="card" data-n="${c.n}">
-      <div class="sig">#${pad(c.seq)} ${c.edition ? `<span class="edb">WEEKLY E${pad2(c.edition)}</span>` : ''} ${acqBadge(c)}<span class="d">${esc(c.date)}</span></div>
+      <div class="sig">#${pad(c.seq)} ${c.edition ? `<span class="edb" title="Weekly edition ${pad2(c.edition)}" aria-label="Weekly edition ${pad2(c.edition)}">E${pad2(c.edition)}</span>` : ''} ${acqBadge(c)}<span class="d">${esc(c.date)}</span></div>
       <h4>${esc(c.name)}</h4>
       <div class="tag-line"><span class="tag-sector" data-sector="${esc(c.sector)}">${esc(c.sector)}</span>${c.founded ? `<span class="est">Est. ${c.founded}</span>` : ''}</div>
       <div class="founders">${esc(c.founders)}</div>
@@ -463,8 +465,12 @@ grid.addEventListener('click', e => {
   const card = e.target.closest('.card');
   if (!card) return;
   const c = DATA.find(x => x.n == card.dataset.n);
-  if (!c) return;
-  lastFocus = card;
+  if (c) openCompany(c, card);
+});
+
+// Opens a write-up from its data, so it works even when the card is not on screen
+function openCompany(c, from){
+  lastFocus = from || document.activeElement;
   document.getElementById('m-sig').textContent = `// #${pad(c.seq)} · ${c.date}`;
   document.getElementById('m-title').textContent = c.name;
   document.getElementById('m-meta').innerHTML =
@@ -475,7 +481,7 @@ grid.addEventListener('click', e => {
   overlay.classList.add('open');
   document.body.style.overflow = 'hidden';
   document.getElementById('close').focus();
-});
+}
 
 function closeModal(){
   overlay.classList.remove('open');
@@ -489,6 +495,8 @@ document.addEventListener('keydown', e => { if (e.key === 'Escape' && overlay.cl
 const fmtSel = document.getElementById('format');
 if (fmtSel) fmtSel.addEventListener('change', () => { state.format = fmtSel.value; state.shown = 0; apply(); });
 
+// the lists section (lists.js) opens write-ups through this
+window.AIR_openByN = n => { const c = DATA.find(x => x.n == n); if (c) openCompany(c, document.activeElement); };
 function openByN(n){
   let card = grid.querySelector(`.card[data-n="${n}"]`);
   if (!card){

@@ -1,0 +1,559 @@
+{
+ "lists": [
+  {
+   "id": "anchor-25",
+   "name": "Anchor 25",
+   "status": "live",
+   "ink": "#8A3FF0",
+   "tagline": "India's AI-native companies at scale",
+   "intro": "Anchor 25 brings together the AI-native companies from India that have reached real scale. Almost all have raised a Series A or more, each has public proof of traction such as revenue, a unicorn valuation or named global customers, and most sell well beyond India.",
+   "criteria": [
+    "AI is the product, not a feature added later",
+    "Indian founders, with the core product and engineering team in India",
+    "Series A or later in almost every case, with at least one public proof point",
+    "Meaningful revenue outside India, with a few India-first category leaders",
+    "Raised money or announced traction in the last 18 months or so"
+   ],
+   "edition": "Edition 01 · H2 2026",
+   "next": "Next edition: mid-2027",
+   "stamp": {
+    "word": "ANCHOR",
+    "line1": "INDIA'S AI-NATIVE",
+    "line2": "COMPANIES AT SCALE",
+    "edition": "EDITION 01 · H2 2026",
+    "glyph": "anchor",
+    "seed": 7
+   },
+   "companies": [
+    {
+     "name": "Atomicwork",
+     "founders": "Vijay Rayapati, Kiran Darisi, Parsuram Vijayasankar",
+     "founded": 2022,
+     "sector": "Horizontal AI",
+     "base": "San Francisco · Bengaluru",
+     "about": "Atomicwork is an AI-native platform for IT and employee support, a category long run on older ticketing tools. It raised a $25M Series A in 2025, co-led by Khosla Ventures and Z47.",
+     "profile": 76,
+     "site": "https://www.atomicwork.com/"
+    },
+    {
+     "name": "Clueso",
+     "founders": "Akash Anand, Prajwal Prakash, Neel Balar",
+     "founded": 2023,
+     "sector": "Horizontal AI",
+     "base": "Bengaluru · San Francisco",
+     "about": "Clueso's AI agents create product videos and help docs, and keep them up to date as the product changes. It raised a $10M Series A in October 2026 and sells to software companies worldwide.",
+     "profile": 45,
+     "site": "https://www.clueso.io/"
+    },
+    {
+     "name": "Composio",
+     "founders": "Soham Ganatra, Karan Vaidya",
+     "founded": 2023,
+     "sector": "AI Infra & Dev Tooling",
+     "base": "San Francisco · Bengaluru",
+     "about": "Composio is the layer that lets AI agents take actions across more than 250 apps. Over 100,000 developers and 200+ companies, including Glean, build on it.",
+     "profile": 24,
+     "site": "https://composio.dev/"
+    },
+    {
+     "name": "Confido Health",
+     "founders": "Chetan Reddy, Vichar Shroff",
+     "founded": 2022,
+     "sector": "Healthcare AI",
+     "base": "US · India",
+     "about": "Confido builds voice and workflow agents that handle calls, scheduling and admin for US healthcare practices. It now serves 3,200 providers across 27 US states, and a $12.5M extension led by Z47 in October 2026 took its Series A to $22.5M.",
+     "profile": 129,
+     "site": "https://www.confido.health/"
+    },
+    {
+     "name": "Deccan AI",
+     "founders": "Rukesh Reddy",
+     "founded": "2024",
+     "sector": "AI Infra & Dev Tooling",
+     "base": "Bay Area · Hyderabad",
+     "profile": "51",
+     "site": "https://www.deccan.ai/",
+     "about": "Deccan AI supplies post-training data, evaluations and RL environments to frontier AI labs, drawing on a network of over a million expert contributors, mostly in India. Clients include Google DeepMind and Snowflake. It raised a $25M Series A led by A91 Partners in March 2026."
+    },
+    {
+     "name": "Ema",
+     "founders": "Surojit Chatterjee, Souvik Sen",
+     "founded": 2023,
+     "sector": "Horizontal AI",
+     "base": "Mountain View · Bengaluru",
+     "about": "Ema builds AI agents that large enterprises can put to work across teams, pitched as a universal AI employee. Its $77M Series B in 2026 was one of the largest Indian AI rounds of that quarter.",
+     "profile": 102,
+     "site": "https://www.ema.ai/"
+    },
+    {
+     "name": "Emergent",
+     "founders": "Mukund Jha, Madhav Jha",
+     "founded": 2024,
+     "sector": "AI Infra & Dev Tooling",
+     "base": "Bengaluru · San Francisco",
+     "about": "Emergent's agents build full web and mobile apps from a plain-language prompt. It runs at about $120M in annualised revenue, mostly from North America and Europe, and raised a $130M Series C at a $1.5B valuation in 2026.",
+     "profile": 2,
+     "site": "https://emergent.sh/"
+    },
+    {
+     "name": "Gnani.ai",
+     "founders": "Ganesh Gopalan, Ananth Nagaraj, Bharath Shankar",
+     "founded": 2016,
+     "sector": "Horizontal AI",
+     "base": "Bengaluru",
+     "about": "Gnani builds voice AI for enterprises on its own speech models, and says it handles more than 30 million voice interactions a day for over 200 companies. It is building sovereign voice models under the IndiaAI Mission.",
+     "site": "https://www.gnani.ai/"
+    },
+    {
+     "name": "Hyphenate",
+     "founders": "Ramnandan Krishnamurthy, Ajay Krishna Amudan",
+     "founded": "2024",
+     "sector": "Financial Services AI",
+     "base": "New York · India",
+     "profile": "33",
+     "site": "https://hyphenate.ai/",
+     "about": "Hyphenate, formerly Maximor, builds AI agents that run the month-end close, reconciliations and reporting for finance teams. It took its new name in October 2026 after growing revenue 86x in a year, alongside a $45M Series A led by Nexus Venture Partners."
+    },
+    {
+     "name": "Invideo",
+     "founders": "Sanket Shah, Harsh Vakharia, Pankit Chheda",
+     "founded": 2019,
+     "sector": "Consumer AI",
+     "base": "Mumbai · San Francisco",
+     "about": "Invideo's AI turns a prompt into a finished video, with script, footage and voiceover. Millions of creators and businesses around the world use it.",
+     "profile": 7,
+     "site": "https://invideo.io/"
+    },
+    {
+     "name": "Maxim",
+     "founders": "Vaibhavi Gangwar, Akshay Deo",
+     "founded": "2023",
+     "sector": "AI Infra & Dev Tooling",
+     "base": "San Francisco · Bengaluru",
+     "profile": "20",
+     "site": "https://www.getmaxim.ai/",
+     "about": "Maxim gives AI teams one place to simulate, evaluate and monitor their agents, before launch and after. The founders come from Google and Postman, and the company is backed by Elevation Capital."
+    },
+    {
+     "name": "Mem0",
+     "founders": "Taranjeet Singh, Deshraj Yadav",
+     "founded": 2023,
+     "sector": "AI Infra & Dev Tooling",
+     "base": "San Francisco · Bengaluru",
+     "about": "Mem0 gives AI apps and agents long-term memory, so they remember users and context from one session to the next. Its open-source library is one of the most used for agent memory.",
+     "profile": 14,
+     "site": "https://mem0.ai/"
+    },
+    {
+     "name": "Nanonets",
+     "founders": "Sarthak Jain, Prathamesh Juvatkar",
+     "founded": 2017,
+     "sector": "Horizontal AI",
+     "base": "San Francisco · Pune",
+     "about": "Nanonets uses AI to read documents such as invoices and forms and push the data into business workflows. It was AI-native well before the LLM wave and raised a $29M Series B led by Accel in 2024.",
+     "profile": 91,
+     "site": "https://nanonets.com/"
+    },
+    {
+     "name": "Neysa",
+     "founders": "Sharad Sanghi, Anindya Das",
+     "founded": 2023,
+     "sector": "AI Infra & Dev Tooling",
+     "base": "Mumbai",
+     "about": "Neysa runs an AI cloud in India, with GPUs, inference and data centres for companies and government. In 2026 it raised $600M in equity led by Blackstone, and plans to scale to more than 20,000 GPUs.",
+     "site": "https://neysa.ai/"
+    },
+    {
+     "name": "NuPlay AI",
+     "founders": "Mukesh Bansal",
+     "founded": 2024,
+     "sector": "Horizontal AI",
+     "base": "Bengaluru · San Mateo",
+     "about": "NuPlay AI, known as Nurix AI until August 2026, builds voice and chat agents that large companies use for sales and support. It bought Verloop.io in 2026 and was started by Mukesh Bansal, who earlier founded Myntra and Cult.fit.",
+     "profile": 65,
+     "site": "https://www.nuplay.ai/"
+    },
+    {
+     "name": "Oolka",
+     "founders": "Utkrishta Kumar",
+     "founded": "2024",
+     "sector": "Financial Services AI",
+     "base": "Bengaluru",
+     "profile": "151",
+     "site": "https://oolka.in/",
+     "about": "Oolka makes Dhruva, an AI financial companion that helps people in India take charge of their credit and loans. It works with lenders such as IDFC FIRST Bank and L&T Finance, and raised a $14M Series A led by Accel in April 2026."
+    },
+    {
+     "name": "Qure.ai",
+     "founders": "Prashant Warier, Pooja Rao",
+     "founded": 2016,
+     "sector": "Healthcare AI",
+     "base": "Mumbai · New York",
+     "about": "Qure's AI reads X-rays, CT scans and other medical images and flags what doctors should look at. It is used in more than 90 countries and has several FDA clearances.",
+     "profile": 49,
+     "site": "https://www.qure.ai/"
+    },
+    {
+     "name": "RapidClaims",
+     "founders": "Dushyant Mishra, Abhinay Vyas, Jot Sarup Singh",
+     "founded": 2023,
+     "sector": "Healthcare AI",
+     "base": "San Francisco · Bengaluru",
+     "about": "RapidClaims uses AI to code medical records and automate billing for US health systems. It raised an $11M Series A led by Accel in 2025.",
+     "profile": 47,
+     "site": "https://www.rapidclaims.ai/"
+    },
+    {
+     "name": "Runable",
+     "founders": "Umesh Kumar, Saksham Sarda",
+     "founded": 2025,
+     "sector": "Horizontal AI",
+     "base": "Bengaluru",
+     "about": "Runable is a general-purpose AI agent that helps small businesses build their website and apps, then run marketing and find customers. It reached $2M ARR within three weeks of charging, and its biggest markets are the US, UK and Japan.",
+     "site": "https://runable.com/"
+    },
+    {
+     "name": "Sarvam AI",
+     "founders": "Vivek Raghavan, Pratyush Kumar",
+     "founded": 2023,
+     "sector": "AI Infra & Dev Tooling",
+     "base": "Bengaluru",
+     "about": "Sarvam builds AI for India from the ground up: language and speech models trained from scratch in India, and apps for enterprises and government. It became a unicorn in 2026 with a $300M Series B led by HCLTech.",
+     "site": "https://www.sarvam.ai/"
+    },
+    {
+     "name": "Simplismart",
+     "founders": "Amritanshu Jain, Devansh Ghatak",
+     "founded": "2022",
+     "sector": "AI Infra & Dev Tooling",
+     "base": "Bengaluru · San Francisco",
+     "site": "https://simplismart.ai/",
+     "about": "Simplismart builds the software that runs AI models on GPUs quickly and cheaply, for enterprises and cloud providers. More than half its revenue comes from the US, and NVIDIA joined its $14M Series B led by Dallas Venture Capital in October 2026."
+    },
+    {
+     "name": "Smallest.ai",
+     "founders": "Sudarshan Kamath, Akshat Mandloi",
+     "founded": 2023,
+     "sector": "AI Infra & Dev Tooling",
+     "base": "Bengaluru · San Francisco",
+     "about": "Smallest builds fast speech models and the infrastructure to run voice agents on them. Developers around the world use it to build real-time voice products.",
+     "profile": 4,
+     "site": "https://smallest.ai/"
+    },
+    {
+     "name": "Triomics",
+     "founders": "Sarim Khan, Hrituraj Singh",
+     "founded": 2021,
+     "sector": "Healthcare AI",
+     "base": "San Francisco · India",
+     "about": "Triomics' AI reads a cancer patient's full chart to match them to clinical trials and support care. US cancer centres are its customers.",
+     "profile": 134,
+     "site": "https://triomics.com/"
+    },
+    {
+     "name": "TrueFoundry",
+     "founders": "Nikunj Bajaj, Abhishek Choudhary, Anuraag Gutgutia",
+     "founded": 2021,
+     "sector": "AI Infra & Dev Tooling",
+     "base": "San Francisco · Bengaluru",
+     "about": "TrueFoundry is a control plane for running AI models and agents inside a company, with a gateway to deploy and govern them. Enterprises around the world use it to run AI in production.",
+     "profile": 22,
+     "site": "https://www.truefoundry.com/"
+    },
+    {
+     "name": "UnifyApps",
+     "founders": "Pavitar Singh, Ragy Thomas, Abhishek Kurana, Rachit Mittal, Sumeet Nandal, Haitham Elkhatib, Rohan Vijay, Abhinav Singi, Kavish Manubolu, Shivam Satrawal",
+     "founded": 2023,
+     "sector": "AI Infra & Dev Tooling",
+     "base": "Gurugram · New York · Dubai",
+     "about": "UnifyApps gives large companies one platform for integrations, workflows and AI agents. Customers include HDFC Bank, Deutsche Telekom and Air Arabia, and Sprinklr founder Ragy Thomas joined as co-CEO.",
+     "profile": 13,
+     "site": "https://www.unifyapps.com/"
+    }
+   ],
+   "heroInk": "#A879FF"
+  },
+  {
+   "id": "emerging-25",
+   "name": "Emerging 25",
+   "status": "soon",
+   "ink": "#00A33A",
+   "tagline": "India's AI-native companies to watch",
+   "intro": "Emerging 25 picks young AI-native software companies from India, founded in 2024 or later and mostly at pre-seed or seed, that already show a signal of what they could become.",
+   "criteria": [
+    "Founded in 2024 or later",
+    "AI-native software, in any sector",
+    "Pre-seed or seed, with a few young Series A exceptions",
+    "Built from India, for the world",
+    "A notable investor, early revenue or fast user growth"
+   ],
+   "edition": "Edition 01",
+   "next": "",
+   "stamp": {
+    "word": "EMERGING",
+    "line1": "INDIA'S AI-NATIVE",
+    "line2": "COMPANIES TO WATCH",
+    "edition": "EDITION 01",
+    "glyph": "sprout",
+    "seed": 11
+   },
+   "companies": [],
+   "heroInk": "#00E64A"
+  },
+  {
+   "id": "deeptech-25",
+   "name": "DeepTech 25",
+   "status": "soon",
+   "ink": "#141414",
+   "tagline": "Hard science, built in India",
+   "intro": "DeepTech 25 covers companies building in the physical world from India: space, aviation, defence, chips, quantum, robotics, climate, biotech and advanced manufacturing.",
+   "criteria": [
+    "Core IP in the physical world",
+    "R&D or manufacturing in India",
+    "Proof beyond the lab: a launch, flight, tape-out, approval or deployment",
+    "No more than about a third from any one sector"
+   ],
+   "edition": "Edition 01",
+   "next": "",
+   "stamp": {
+    "word": "DEEPTECH",
+    "line1": "HARD SCIENCE,",
+    "line2": "BUILT IN INDIA",
+    "edition": "EDITION 01",
+    "glyph": "orbit",
+    "seed": 19
+   },
+   "companies": [
+    {
+     "name": "Agnikul Cosmos",
+     "founders": "Srinath Ravichandran, Moin SPM",
+     "founded": 2017,
+     "sector": "Space · Launch",
+     "base": "Chennai",
+     "about": "Agnikul builds small rockets for satellites that need their own ride to orbit, using engines 3D-printed as a single piece. Its 2024 flight was the world's first with such an engine, and in 2026 it signed an agreement with ICEYE to build radar satellites in India.",
+     "site": "https://agnikul.in/"
+    },
+    {
+     "name": "Agrani Labs",
+     "founders": "Dheemanth Nagaraj, Ashok Jagannathan, Srikanth Nimmagadda, Rajesh Vivekanandham",
+     "founded": 2024,
+     "sector": "Semiconductors",
+     "base": "Bengaluru",
+     "about": "Agrani Labs is designing a high-performance GPU for data centres from scratch, along with the compilers, libraries and software that run on it. Its founders spent decades at Intel and AMD, and it came out of stealth in 2026 with an $8M seed round led by Peak XV.",
+     "profile": 27,
+     "site": "https://www.agranilabs.com/"
+    },
+    {
+     "name": "Airbound",
+     "founders": "Naman Pushp",
+     "founded": 2023,
+     "sector": "Aviation · Drones",
+     "base": "Bengaluru",
+     "about": "Airbound builds autonomous delivery aircraft that weigh less than the cargo they carry, which changes the cost of flying goods across a city. It raised a $37M Series A led by Greenoaks in 2026 and signed a deal for an Andhra Pradesh network planned to handle up to 10,000 flights a day.",
+     "site": "https://www.airbound.com/"
+    },
+    {
+     "name": "altM",
+     "founders": "Apoorv Garg, Yugal Raj Jain",
+     "founded": 2022,
+     "sector": "Biomaterials",
+     "base": "Bengaluru",
+     "about": "altM turns farm waste such as rice straw and sugarcane bagasse into bio-based chemicals and materials for cosmetics, coatings and wood products, using every part of the biomass. Its founders met at Tesla, it runs a pilot plant in Bengaluru, and it raised a $10.3M Series A led by Rainmatter and Mela Ventures in 2026.",
+     "site": "https://www.altm.bio/"
+    },
+    {
+     "name": "Bellatrix Aerospace",
+     "founders": "Rohan M Ganapathy, Yashas Karanam",
+     "founded": 2015,
+     "sector": "Space · Propulsion",
+     "base": "Bengaluru",
+     "about": "Bellatrix builds the engines that move satellites once they are in orbit, from electric thrusters to green chemical propulsion. Started at IISc, it has flight-qualified its core technology and raised $20M in 2026 to scale production against a multi-million-dollar order book.",
+     "site": "https://www.bellatrix.aero/"
+    },
+    {
+     "name": "C2i Semiconductors",
+     "founders": "Ram Anant, Vikram Gakhar, Preetam Tadeparthy, Dattatreya Suryanarayana, Harsha S B, Muthusubramanian N V",
+     "founded": 2024,
+     "sector": "Semiconductors",
+     "base": "Bengaluru",
+     "about": "As AI chips draw more power, more of it is lost on the way from the grid to the processor. C2i, started by former Texas Instruments engineers, is redesigning that whole path as one system, has taped out its first power-stage chip and raised a $16.7M Series A led by Peak XV.",
+     "site": "https://c2isemi.com/"
+    },
+    {
+     "name": "CynLr",
+     "founders": "Gokul NA, Nikhil Ramaswamy",
+     "founded": 2019,
+     "sector": "Robotics",
+     "base": "Bengaluru · Switzerland",
+     "about": "CynLr builds robot systems that can see and pick up objects they were never trained on, so a factory does not have to set up every part in advance. Customers include General Motors and Denso, and it has a design and research centre in Switzerland.",
+     "site": "https://www.cynlr.com/"
+    },
+    {
+     "name": "Delectrik Systems",
+     "founders": "Vishal Mittal",
+     "founded": 2016,
+     "sector": "Energy storage",
+     "base": "Gurugram",
+     "about": "Delectrik makes vanadium flow batteries, which store renewable power for four to twelve hours at a time. It won India's first utility-scale flow battery project, 100 MWh for NTPC at Khavda, and has supplied systems to nine countries.",
+     "site": "https://www.delectrik.com/"
+    },
+    {
+     "name": "Digantara",
+     "founders": "Anirudh Sharma, Rahul Rawat, Tanveer Ahmed",
+     "founded": 2018,
+     "sector": "Space · Tracking",
+     "base": "Bengaluru",
+     "about": "Digantara tracks satellites and debris in orbit using its own satellites, ground sensors and software, and is now extending that work to missile warning and tracking. It raised a $50M Series B, with Peak XV and Kalaari among its backers, and has closed contracts worth about $25M.",
+     "site": "https://www.digantara.co.in/"
+    },
+    {
+     "name": "Exponent Energy",
+     "founders": "Arun Vinayak, Sanjay Byalal",
+     "founded": 2020,
+     "sector": "Energy storage",
+     "base": "Bengaluru",
+     "about": "Exponent builds the battery packs and chargers that together let a commercial electric vehicle charge fully in about 15 minutes, using regular lithium-ion cells. It was started by two former Ather Energy executives and runs a charging network for electric fleets.",
+     "site": "https://www.exponent.energy/"
+    },
+    {
+     "name": "GalaxEye",
+     "founders": "Suyash Singh, Denil Chawda, Kishan Thakkar",
+     "founded": 2021,
+     "sector": "Space · Earth observation",
+     "base": "Bengaluru",
+     "about": "GalaxEye builds satellites that carry radar and optical cameras together, so they can image the ground through cloud and at night. Started at IIT Madras, it launched Drishti, the first such satellite, in May 2026; the satellite later hit an anomaly after a solar storm, and two next-generation satellites are planned.",
+     "site": "https://www.galaxeye.space/"
+    },
+    {
+     "name": "Mindgrove Technologies",
+     "founders": "Shashwath TR, Sharan Srinivas J",
+     "founded": 2021,
+     "sector": "Semiconductors",
+     "base": "Chennai",
+     "about": "Mindgrove designs chips on the open RISC-V architecture, starting with a secure microcontroller for smart meters, locks and other connected devices. It was incubated at IIT Madras and raised an $8M Series A co-led by Rocketship.vc and Speciale Invest.",
+     "site": "https://www.mindgrovetech.in/"
+    },
+    {
+     "name": "Mstack",
+     "founders": "Shreyans Chopra",
+     "founded": 2022,
+     "sector": "Specialty chemicals",
+     "base": "Bengaluru · Hyderabad",
+     "about": "Mstack's AI plans how a specialty chemical should be made, from the route to the cost per kilo, before its chemists in Hyderabad test it at the bench. The company then manufactures the chemicals itself, mostly for buyers in the US.",
+     "profile": 180,
+     "site": "https://mstack.ai/"
+    },
+    {
+     "name": "Netrasemi",
+     "founders": "Jyothis Indirabhai, Sreejith Varma, Deepa Geetha",
+     "founded": 2020,
+     "sector": "Semiconductors",
+     "base": "Thiruvananthapuram",
+     "about": "Netrasemi designs edge AI chips for cameras, robots and smart devices, and builds the processor cores inside them in-house. It raised a Rs 107 crore Series A led by Zoho and Unicorn India Ventures.",
+     "profile": 157,
+     "site": "https://netrasemi.com/"
+    },
+    {
+     "name": "NewSpace Research & Technologies",
+     "founders": "Sameer Joshi, Julius Amrit",
+     "founded": 2017,
+     "sector": "Defence",
+     "base": "Bengaluru",
+     "about": "NewSpace builds unmanned aircraft for India's armed forces, including drone swarms and high-altitude platforms that stay up for days. It was founded by Sameer Joshi, a former Indian Air Force fighter pilot, and is developing a high-altitude pseudo satellite for the Ministry of Defence.",
+     "site": "https://newspace.co.in/"
+    },
+    {
+     "name": "Pixxel",
+     "founders": "Awais Ahmed, Kshitij Khandelwal",
+     "founded": 2019,
+     "sector": "Space · Earth observation",
+     "base": "Bengaluru",
+     "about": "Pixxel builds hyperspectral satellites that see in hundreds of narrow bands of light, which reveals what ordinary satellite cameras cannot. Its $100M Series C in 2026, led by Temasek and Seraphim, was the largest round ever raised by an Indian spacetech company.",
+     "site": "https://www.pixxel.space/"
+    },
+    {
+     "name": "PopVax",
+     "founders": "Soham Sankaran",
+     "founded": 2021,
+     "sector": "Biotech",
+     "base": "Hyderabad",
+     "about": "PopVax uses computational protein design to create new mRNA vaccines and medicines, and makes them at its own RNA Foundry in Hyderabad. The US National Institutes of Health agreed to run the first-in-human trial of its COVID-19 vaccine, and it has funding from the Gates Foundation.",
+     "site": "https://www.popvax.com/"
+    },
+    {
+     "name": "QpiAI",
+     "founders": "Nagendra Nagaraja",
+     "founded": 2019,
+     "sector": "Quantum",
+     "base": "Bengaluru",
+     "about": "QpiAI builds full-stack quantum computers, from the superconducting processor to the software, and launched India's first, a 25-qubit machine, in 2025. The National Quantum Mission co-led its $32M Series A, and it has subsidiaries in the US and Finland.",
+     "site": "https://www.qpiai.tech/"
+    },
+    {
+     "name": "Raphe mPhibr",
+     "founders": "Vikash Mishra, Vivek Mishra, Nitin Katiyar",
+     "founded": 2017,
+     "sector": "Defence · Drones",
+     "base": "Noida",
+     "about": "Raphe mPhibr designs and builds military drones and their parts in-house, from airframes to electronics, and supplies India's armed forces. Its $100M Series B in 2025, led by General Catalyst, is one of the largest defence-tech rounds in India.",
+     "site": "https://www.raphe.com/"
+    },
+    {
+     "name": "Sarla Aviation",
+     "founders": "Adrian Schmidt, Rakesh Gaonkar, Shivam Chauhan",
+     "founded": 2023,
+     "sector": "Aviation · eVTOL",
+     "base": "Bengaluru",
+     "about": "Sarla is building Shunya, an electric air taxi for short city trips, starting with airport runs in Bengaluru. Its founders came from Lilium and Joby Aviation, and its backers include Accel and IndiGo Ventures.",
+     "site": "https://www.sarla-aviation.com/"
+    },
+    {
+     "name": "Skyroot Aerospace",
+     "founders": "Pawan Kumar Chandana, Naga Bharath Daka",
+     "founded": 2018,
+     "sector": "Space · Launch",
+     "base": "Hyderabad",
+     "about": "Skyroot builds rockets for small satellites, and its Vikram-1 became India's first privately built rocket to reach orbit in July 2026. It was started by two former ISRO scientists and became India's first spacetech unicorn earlier that year.",
+     "site": "https://skyroot.in/"
+    },
+    {
+     "name": "SpaceFields",
+     "founders": "Apurwa Masook, Rounak Agrawal, Sudarshan Samal",
+     "founded": 2021,
+     "sector": "Space · Propulsion",
+     "base": "Bengaluru",
+     "about": "SpaceFields makes solid rocket motors for defence and space, and built India's first aerospike engine, a design that stays efficient as it climbs. Incubated at IISc, it holds four iDEX defence contracts and is setting up a large propellant plant in Andhra Pradesh.",
+     "site": "https://www.spacefields.in/"
+    },
+    {
+     "name": "The ePlane Company",
+     "founders": "Satya Chakravarthy, Pranjal Mehta",
+     "founded": 2017,
+     "sector": "Aviation · eVTOL",
+     "base": "Chennai",
+     "about": "ePlane, which grew out of IIT Madras, is building compact electric aircraft that take off vertically, starting with air ambulances before city air taxis. It opened an aircraft facility at IIT Madras in 2026.",
+     "site": "https://eplane.ai/"
+    },
+    {
+     "name": "The Guild (formerly EtherealX)",
+     "founders": "Manu J Nair, Shubhayu Sardar, Prashanth Sharma",
+     "founded": 2022,
+     "sector": "Space · Launch",
+     "base": "Bengaluru",
+     "about": "The Guild, formerly EtherealX, is building a medium-lift rocket designed so that both stages come back and fly again. It raised a $20.5M Series A led by TDK Ventures and BIG Capital and is aiming for a demonstration flight in late 2027.",
+     "site": "https://guild.world/"
+    },
+    {
+     "name": "Ultraviolette",
+     "founders": "Narayan Subramaniam, Niraj Rajmohan",
+     "founded": 2016,
+     "sector": "Electric vehicles",
+     "base": "Bengaluru",
+     "about": "Ultraviolette designs high-performance electric motorcycles, building its own batteries, powertrains and software. It raised $85M in 2026 to scale a new factory, already sells in Europe and plans to enter the US in 2027.",
+     "site": "https://www.ultraviolette.com/"
+    }
+   ],
+   "heroInk": "#FFFFFF"
+  }
+ ]
+}

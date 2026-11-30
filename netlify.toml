@@ -11,3 +11,9 @@
   # bake.js writes the current counts into index.html (reads committed data only)
   command = "npm install && node scripts/bake.js"
   publish = "."
+
+# images rarely change: let browsers keep them for a week
+[[headers]]
+  for = "/assets/*"
+  [headers.values]
+    Cache-Control = "public, max-age=604800"
