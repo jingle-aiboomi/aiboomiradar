@@ -35,7 +35,7 @@ function stampSVG(list, opts){
   var s = list.stamp || {};
   var e = function(t){ return String(t == null ? '' : t).replace(/[&<>"]/g, function(ch){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[ch]; }); };
   var word = e(s.word || list.name.replace(/\s*\d+\s*$/, '').toUpperCase());
-  var num  = e(s.number || (list.name.match(/\d+/) || ['25'])[0]);
+  var num  = e(s.number || (list.name.match(/\d+/) || ['30'])[0]);
   var l1 = e(s.line1 || ''), l2 = e(s.line2 || '');
   var top = e(s.top || '// AIRADAR');
   var ed  = e(s.edition || '');
@@ -79,7 +79,7 @@ function stampSVG(list, opts){
 }
 
 /* ---------------------------------------------------------------
-   AIRadar lists (Anchor 25, Emerging 25, DeepTech 25)
+   AIRadar lists (Anchor 30, Emerging 30, DeepTech 30)
    Everything comes from data/lists.json. A list shows on the page
    when its status is "live". "soon" lists only appear in the hero
    strip as "coming soon"; "hidden" lists appear nowhere.
@@ -97,12 +97,12 @@ function stampSVG(list, opts){
     return a.slice(0, -1).join(', ') + ' and ' + a[a.length - 1];
   }
 
-  /* ---------- hero: the "25 lists" strip and the stamp on the radar ---------- */
+  /* ---------- hero: the "30 lists" strip and the stamp on the radar ---------- */
   function renderHero(){
     var strip = document.getElementById('hero-lists');
     var shown = LISTS.filter(function(l){ return l.status === 'live' || l.status === 'soon'; });
     if (strip && shown.length){
-      var stripHTML = '<span class="hl-label">// THE 25 LISTS</span>' + shown.map(function(l){
+      var stripHTML = '<span class="hl-label">// THE 30 LISTS</span>' + shown.map(function(l){
         var glyph = '<svg viewBox="-40 -40 80 80" aria-hidden="true" style="color:currentColor">' + (STAMP_GLYPHS[(l.stamp || {}).glyph] || STAMP_GLYPHS.anchor) + '</svg>';
         if (l.status === 'live')
           return '<a class="hl-chip is-live" href="#lists" data-list="' + esc(l.id) + '">' + glyph + '<span>' + esc(l.name) + '</span><em>New</em></a>';
@@ -125,7 +125,7 @@ function stampSVG(list, opts){
     });
   }
 
-  /* ---------- hero: one ring of 25 marks per list, around the radar ----------
+  /* ---------- hero: one ring of 30 marks per list, around the radar ----------
      Each mark is a company. The sweep lights the marks as it passes, so the
      lists read as part of the radar rather than something stuck on top of it.
      Live lists are bright and clickable; "soon" lists are faint outlines. */
@@ -149,7 +149,7 @@ function stampSVG(list, opts){
     rings.forEach(function(l, k){
       var r = 54.5 + k * 4.4, isLive = l.status === 'live';
       var cos = (l.companies || []).slice().sort(function(a, b){ return a.name.localeCompare(b.name); });
-      var n = 25, marks = '';
+      var n = 30, marks = '';
       for (var i = 0; i < n; i++){
         var deg = i * 360 / n + 3;                 // start just past twelve o'clock
         var a = (deg - 90) * Math.PI / 180;
@@ -329,9 +329,9 @@ function stampSVG(list, opts){
     if (!live.length){ section.hidden = true; return; }
     renderDeck(); renderSwitch(); renderList(); wireRows(); renderHero();
     section.hidden = false;
-    // open straight onto a list from a link such as /#lists/emerging-25
+    // open straight onto a list from a link such as /#lists/emerging-30 (old -25 links still work)
     var m = location.hash.match(/^#lists\/([\w-]+)/);
-    if (m){ var j = live.findIndex(function(l){ return l.id === m[1]; }); if (j > 0) select(j, false); }
+    if (m){ var want = m[1].replace(/-25$/, '-30'); var j = live.findIndex(function(l){ return l.id === want; }); if (j > 0) select(j, false); }
     // the stamp lands the first time the section scrolls into view
     if ('IntersectionObserver' in window){
       var io = new IntersectionObserver(function(es){

@@ -54,7 +54,7 @@ try {
     console.log('[bake] copy: ' + n + ' blocks from content.json');
   } catch (e) { console.warn('[bake] copy skipped: ' + e.message); }
 
-  // the "25 lists" chip row and hero button, so they are in place before any
+  // the "30 lists" chip row and hero button, so they are in place before any
   // script runs and nothing in the hero moves when lists.js takes over
   try {
     const L = JSON.parse(fs.readFileSync(path.join(root, 'data/lists.json'), 'utf8'));
@@ -65,7 +65,7 @@ try {
     const GLY = new Function(g.slice(0, g.indexOf('};') + 2) + ' return STAMP_GLYPHS;')();
     const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
     if (lists.length) {
-      const strip = '<span class="hl-label">// THE 25 LISTS</span>' + lists.map(l => {
+      const strip = '<span class="hl-label">// THE 30 LISTS</span>' + lists.map(l => {
         const glyph = '<svg viewBox="-40 -40 80 80" aria-hidden="true" style="color:currentColor">' + (GLY[(l.stamp || {}).glyph] || GLY.anchor) + '</svg>';
         return l.status === 'live'
           ? '<a class="hl-chip is-live" href="#lists" data-list="' + esc(l.id) + '">' + glyph + '<span>' + esc(l.name) + '</span><em>New</em></a>'
@@ -78,7 +78,7 @@ try {
       html = html.replace(/<a class="btn btn-line" href="#lists" id="hero-lists-btn" hidden>[^<]*<\/a>/,
         '<a class="btn btn-line" href="#lists" id="hero-lists-btn" data-list="' + esc(live[0].id) + '">' + label + '</a>');
     }
-    // rings of 25 marks around the radar, and the legend under it, drawn here so
+    // rings of 30 marks around the radar, and the legend under it, drawn here so
     // the radar sits in its final place from the first frame (lists.js only wires them up)
     if (lists.length) {
       const SWEEP = 5.5;
@@ -87,8 +87,8 @@ try {
         const r = 54.5 + k * 4.4, isLive = l.status === 'live';
         const cos = (l.companies || []).slice().sort((a, b) => a.name.localeCompare(b.name));
         let marks = '';
-        for (let i = 0; i < 25; i++) {
-          const deg = i * 360 / 25 + 3, a = (deg - 90) * Math.PI / 180;
+        for (let i = 0; i < 30; i++) {
+          const deg = i * 360 / 30 + 3, a = (deg - 90) * Math.PI / 180;
           const x1 = Math.cos(a) * (r - 1.3), y1 = Math.sin(a) * (r - 1.3), x2 = Math.cos(a) * (r + 1.3), y2 = Math.sin(a) * (r + 1.3);
           const nm = isLive && cos[i] ? cos[i].name : '';
           marks += '<line x1="' + x1.toFixed(2) + '" y1="' + y1.toFixed(2) + '" x2="' + x2.toFixed(2) + '" y2="' + y2.toFixed(2) + '" style="animation-delay:' + ((deg / 360) * SWEEP).toFixed(3) + 's">' +

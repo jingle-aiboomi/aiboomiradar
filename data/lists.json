@@ -1,12 +1,12 @@
 {
  "lists": [
   {
-   "id": "anchor-25",
-   "name": "Anchor 25",
+   "id": "anchor-30",
+   "name": "Anchor 30",
    "status": "live",
    "ink": "#8A3FF0",
    "tagline": "India's AI-native companies at scale",
-   "intro": "Anchor 25 brings together the AI-native companies from India that have reached real scale. Almost all have raised a Series A or more, each has public proof of traction such as revenue, a unicorn valuation or named global customers, and most sell well beyond India.",
+   "intro": "Anchor 30 brings together the AI-native companies from India that have reached real scale. Almost all have raised a Series A or more, each has public proof of traction such as revenue, a unicorn valuation or named global customers, and most sell well beyond India.",
    "criteria": [
     "AI is the product, not a feature added later",
     "Indian founders, with the core product and engineering team in India",
@@ -25,6 +25,16 @@
     "seed": 7
    },
    "companies": [
+    {
+     "name": "Arintra",
+     "founders": "Nitesh Shroff, Preeti Bhargava",
+     "founded": 2020,
+     "sector": "Healthcare AI",
+     "base": "San Francisco · Bengaluru",
+     "about": "Arintra's AI reads physician notes and turns them into billing codes and claims for US health systems, with an audit trail behind every code. It has processed over $1B in charges and raised a $21M Series A led by Peak XV in 2025.",
+     "profile": 121,
+     "site": "https://www.arintra.com/"
+    },
     {
      "name": "Atomicwork",
      "founders": "Vijay Rayapati, Kiran Darisi, Parsuram Vijayasankar",
@@ -66,9 +76,19 @@
      "site": "https://www.confido.health/"
     },
     {
+     "name": "Dashverse",
+     "founders": "Sanidhya Narain, Lalith Gudipati, Soumyadeep Mukherjee",
+     "founded": 2023,
+     "sector": "Consumer AI",
+     "base": "San Francisco · Bengaluru",
+     "about": "Dashverse builds AI tools and apps for serialised stories: Frameo.AI for video, Dashtoon for comics and DashReels for microdramas. It serves over 20 million users worldwide and raised a $13M Series A led by Peak XV in 2025.",
+     "profile": 26,
+     "site": "https://dashverse.ai/"
+    },
+    {
      "name": "Deccan AI",
      "founders": "Rukesh Reddy",
-     "founded": "2024",
+     "founded": 2024,
      "sector": "AI Infra & Dev Tooling",
      "base": "Bay Area · Hyderabad",
      "profile": "51",
@@ -107,7 +127,7 @@
     {
      "name": "Hyphenate",
      "founders": "Ramnandan Krishnamurthy, Ajay Krishna Amudan",
-     "founded": "2024",
+     "founded": 2024,
      "sector": "Financial Services AI",
      "base": "New York · India",
      "profile": "33",
@@ -127,7 +147,7 @@
     {
      "name": "Maxim",
      "founders": "Vaibhavi Gangwar, Akshay Deo",
-     "founded": "2023",
+     "founded": 2023,
      "sector": "AI Infra & Dev Tooling",
      "base": "San Francisco · Bengaluru",
      "profile": "20",
@@ -176,12 +196,22 @@
     {
      "name": "Oolka",
      "founders": "Utkrishta Kumar",
-     "founded": "2024",
+     "founded": 2024,
      "sector": "Financial Services AI",
      "base": "Bengaluru",
      "profile": "151",
      "site": "https://oolka.in/",
      "about": "Oolka makes Dhruva, an AI financial companion that helps people in India take charge of their credit and loans. It works with lenders such as IDFC FIRST Bank and L&T Finance, and raised a $14M Series A led by Accel in April 2026."
+    },
+    {
+     "name": "Presentations.AI",
+     "founders": "Sumanth Raghavendra, Ravi Kasthuri, Dhruv Saxena",
+     "founded": 2018,
+     "sector": "Horizontal AI",
+     "base": "Bengaluru · San Francisco",
+     "about": "Presentations.AI turns prompts, documents and links into on-brand, editable business decks. It reports more than 12 million users, with the US as its largest market, and has grown largely on its own revenue since a 2025 seed round led by Accel.",
+     "profile": 181,
+     "site": "https://www.presentations.ai/"
     },
     {
      "name": "Qure.ai",
@@ -224,7 +254,7 @@
     {
      "name": "Simplismart",
      "founders": "Amritanshu Jain, Devansh Ghatak",
-     "founded": "2022",
+     "founded": 2022,
      "sector": "AI Infra & Dev Tooling",
      "base": "Bengaluru · San Francisco",
      "site": "https://simplismart.ai/",
@@ -239,6 +269,26 @@
      "about": "Smallest builds fast speech models and the infrastructure to run voice agents on them. Developers around the world use it to build real-time voice products.",
      "profile": 4,
      "site": "https://smallest.ai/"
+    },
+    {
+     "name": "SPRY",
+     "founders": "Brijraj Bhuptani, Riyaz Rehman",
+     "founded": 2021,
+     "sector": "Healthcare AI",
+     "base": "New Jersey · Mumbai",
+     "about": "SPRY is an AI-native EMR and billing platform for outpatient rehab clinics in the US, covering notes, scheduling, prior authorisation and claims. More than 1,000 clinics use it, and it has raised about $25M from investors including Flourish Ventures and Eight Roads.",
+     "profile": 125,
+     "site": "https://www.spryhealth.ai/"
+    },
+    {
+     "name": "Spyne",
+     "founders": "Sanjay Varnwal, Deepti Prasad",
+     "founded": 2018,
+     "sector": "Commerce, Retail & Supply AI",
+     "base": "Gurugram · United States",
+     "about": "Spyne gives car dealers AI that turns phone photos into studio-grade listings, and is building a retail suite that covers sourcing, pricing and sales. It raised a $16M Series A led by Vertex Ventures in 2025 to grow in the US.",
+     "profile": 73,
+     "site": "https://spyne.ai/"
     },
     {
      "name": "Triomics",
@@ -274,12 +324,12 @@
    "heroInk": "#A879FF"
   },
   {
-   "id": "emerging-25",
-   "name": "Emerging 25",
+   "id": "emerging-30",
+   "name": "Emerging 30",
    "status": "soon",
    "ink": "#00A33A",
    "tagline": "India's AI-native companies to watch",
-   "intro": "Emerging 25 picks young AI-native software companies from India, founded in 2024 or later and mostly at pre-seed or seed, that already show a signal of what they could become.",
+   "intro": "Emerging 30 picks young AI-native software companies from India, founded in 2024 or later and mostly at pre-seed or seed, that already show a signal of what they could become.",
    "criteria": [
     "Founded in 2024 or later",
     "AI-native software, in any sector",
@@ -301,12 +351,12 @@
    "heroInk": "#00E64A"
   },
   {
-   "id": "deeptech-25",
-   "name": "DeepTech 25",
+   "id": "deeptech-30",
+   "name": "DeepTech 30",
    "status": "soon",
    "ink": "#141414",
    "tagline": "Hard science, built in India",
-   "intro": "DeepTech 25 covers companies building in the physical world from India: space, aviation, defence, chips, quantum, robotics, climate, biotech and advanced manufacturing.",
+   "intro": "DeepTech 30 covers companies building in the physical world from India: space, aviation, defence, chips, quantum, robotics, climate, biotech and advanced manufacturing.",
    "criteria": [
     "Core IP in the physical world",
     "R&D or manufacturing in India",

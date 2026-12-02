@@ -537,7 +537,7 @@ body{padding-top:38px}
 }
 
 /* =========================================================
-   AIRadar lists: Anchor 25 (Emerging 25 and DeepTech 25 to follow)
+   AIRadar lists: Anchor 30 (Emerging 30 and DeepTech 30 to follow)
    ========================================================= */
 .lists{--ink:#8A3FF0;--paper:#F2EFE6;background:var(--n900);color:#fff;padding:var(--s24) 0 var(--s24)}
 .lists[hidden]{display:none}
@@ -621,7 +621,7 @@ body{padding-top:38px}
 .ls-profile{background:none;border:0;padding:0;font-family:var(--mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--green);cursor:pointer}
 .ls-profile:hover{text-decoration:underline;text-underline-offset:4px}
 
-/* hero: the 25 lists strip and the stamp on the radar */
+/* hero: the 30 lists strip and the stamp on the radar */
 .hero-lists{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin:calc(var(--s8) * -1 + 4px) 0 var(--s8)}
 .btn-line{background:transparent;color:#fff;box-shadow:inset 0 0 0 1px #fff}
 .btn-line:hover{background:#fff;color:var(--n900)}
@@ -733,7 +733,7 @@ body{padding-top:38px}
 .ls-dot:not(.on):hover{background:#5a5a5a}
 .ls-dot{position:relative}.ls-dot::before{content:"";position:absolute;inset:0 -4px}
 
-/* phones and tablets: lead with the headline, the Anchor 25 chip and the button; the radar follows */
+/* phones and tablets: lead with the headline, the Anchor 30 chip and the button; the radar follows */
 @media (max-width:960px){
   .radar-wrap{order:0}
   .hero-grid{gap:var(--s8)}
