@@ -217,3 +217,9 @@ bake.js now also draws the radar rings and legend into index.html, so the deskto
 - Edition 04, dated 2 Dec 2026: Presentations.AI, NeoSapien, Mandrake Bio, SpeakX, Matiks.
 - Files changed: data/lists.json, data/companies.json, data/editions.json, lists.js, scripts/bake.js, index.html, styles.css.
 - Top ticker updated from one.aiboomi.org: 27 Feb to 5 Mar 2027, Bengaluru; Startup Weekend, Developer Day, Bootcamps; Early Bird passes open. It now links to one.aiboomi.org/#programmes. The old "2-5 March", "Bootcamp + Conference" and "25 companies showcased" items are gone. Changed: index.html.
+
+## 9 Dec: Edition 05 (#181 to #185)
+
+- Mythik, SpotDraft, Pinaca, Pathnovo, SuperLiving, dated 09 Dec 2026.
+- Pinaca and Pathnovo have no public founding year, so their cards show no "Est." tag.
+- Files changed: data/companies.json, data/editions.json.
