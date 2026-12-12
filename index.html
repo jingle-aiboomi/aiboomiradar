@@ -12,7 +12,7 @@
 <link rel="stylesheet" href="https://use.typekit.net/iyp4nqr.css">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@300;350;400;500&family=Newsreader:ital,opsz,wght@0,6..72,300;0,6..72,400;1,6..72,300&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@300;350;400;500&family=Newsreader:ital,opsz,wght@0,6..72,300;0,6..72,400;1,6..72,300&family=Geist:wght@500&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
 <link rel="preload" href="data/companies.json" as="fetch" crossorigin="anonymous">
 <link rel="preload" href="data/content.json" as="fetch" crossorigin="anonymous">
 <link rel="preload" href="data/editions.json" as="fetch" crossorigin="anonymous">
@@ -103,8 +103,10 @@
     
     <div class="hero-grid">
       <div>
-        <div class="hero-brand"><span class="dot"></span><span data-c="brand_name">AI<span class="hl">Radar</span></span></div>
-        <div class="hero-initiative" data-c="hero_initiative">// AN AIBOOMI INITIATIVE</div>
+        <h2 class="ar-logo" aria-label="AIRadar by AIBoomi">
+          <svg class="ar-mark" viewBox="0 0 100 100" aria-hidden="true"><defs><linearGradient id="ar-sw" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#C9A7FF" stop-opacity="0"/><stop offset="1" stop-color="#C9A7FF" stop-opacity=".9"/></linearGradient></defs><circle cx="50" cy="50" r="46" fill="none" stroke="#fff" stroke-width="4"/><circle cx="50" cy="50" r="30" fill="none" stroke="#fff" stroke-width="2.5" opacity=".6"/><circle cx="50" cy="50" r="14" fill="none" stroke="#fff" stroke-width="2" opacity=".45"/><g><path d="M50,50L34.95,8.65A44,44 0 0,1 81.11,18.89Z" fill="url(#ar-sw)"/><line x1="50" y1="50" x2="81.11" y2="18.89" stroke="#C9A7FF" stroke-width="3" stroke-linecap="round"/></g><circle cx="50" cy="50" r="4" fill="#fff"/><circle class="ar-halo" cx="70" cy="62" r="9.5" fill="none" stroke="#F06A6A" stroke-width="1.5" opacity=".45"/><circle class="ar-blip" cx="70" cy="62" r="5.5" fill="#F06A6A"/></svg>
+          <span class="ar-words" aria-hidden="true"><span class="ar-name"><span class="ar-ai">AI</span>Radar</span><span class="ar-by">BY AIBOOMI</span></span>
+        </h2>
         <div class="hero-lists" id="hero-lists" hidden></div>
         <h1 data-c="hero_title">A living map of India's <em>AI startup ecosystem.</em></h1>
         <p class="lede" data-c="hero_lede1">AIRadar tracks and celebrates the AI-native founders, startups and movements reshaping India's future. It is an always-on radar for the ecosystem's quiet builders.</p>

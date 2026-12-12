@@ -769,3 +769,16 @@ body{padding-top:38px}
 .lb svg{width:12px;height:12px;flex:none}
 .tag-line{flex-wrap:wrap;row-gap:6px}
 .modal-head .lb{color:color-mix(in srgb,var(--ink) 45%,#fff);background:color-mix(in srgb,var(--ink) 22%,var(--n800));border-color:color-mix(in srgb,var(--ink) 60%,var(--n800))}
+
+/* ---------- AIRadar logo (Sweep mark + Geist Medium wordmark), hero ---------- */
+.ar-logo{display:flex;align-items:center;gap:clamp(9px,1.2vw,12px);margin:0 0 var(--s12);font-weight:400}
+.ar-mark{width:clamp(40px,4.5vw,51px);height:auto;flex:none}
+.ar-words{display:flex;flex-direction:column;gap:5px}
+.ar-name{font-family:'Geist',var(--sans);font-weight:500;font-size:clamp(26px,3.2vw,33px);letter-spacing:-.04em;line-height:.95;color:#fff}
+.ar-ai{color:#C9A7FF}
+.ar-by{font-family:var(--mono);font-weight:500;font-size:clamp(7.5px,.8vw,8px);letter-spacing:.14em;color:#fff;opacity:.72}
+.ar-blip{animation:arblink 1.6s ease-in-out infinite}
+.ar-halo{transform-box:fill-box;transform-origin:center;animation:arhalo 1.6s ease-out infinite}
+@keyframes arblink{0%,100%{opacity:1}50%{opacity:.25}}
+@keyframes arhalo{0%{transform:scale(.6);opacity:.6}100%{transform:scale(1.6);opacity:0}}
+@media (prefers-reduced-motion:reduce){.ar-blip,.ar-halo{animation:none}}
