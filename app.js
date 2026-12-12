@@ -186,6 +186,7 @@ function search(query, list){
 }
 
 let DATA = [];
+let LISTS_DATA = null;
 
 let CONTENT = {};
 
@@ -227,6 +228,7 @@ async function init(){
   const pContent = get('data/content.json').catch(() => null);
   const pData = get('data/companies.json');
   const pEd = get('data/editions.json').catch(() => null);
+  const pLists = get('data/lists.json').catch(() => null);
   pData.catch(() => {});
   const c = await pContent;
   if (c) CONTENT = c;   // content is optional; page keeps its built-in copy
@@ -235,6 +237,7 @@ async function init(){
     DATA = await pData;
     const ed = await pEd;
     if (ed) EDITIONS = ed;
+    LISTS_DATA = await pLists;
     boot();
   }catch(err){
     document.getElementById('count').textContent = '// could not load data/companies.json — check the file for a JSON syntax error (jsonlint.com)';
@@ -427,6 +430,27 @@ function acqBadge(c){
   return `<span class="acq" data-acq='${payload}'><span class="acq-dot"></span>Acquired<span class="acq-i" role="button" tabindex="0" aria-label="Acquisition details"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="9.5"/><path d="M12 16.5v-5"/><path d="M12 7.8h.01"/></svg></span></span>`;
 }
 
+// Companies that sit on a live AIRadar list (Anchor 30 today) carry that list's badge.
+// Matched on the list entry's profile number, so a renamed company keeps its badge.
+let LISTMAP = {};
+function buildListMap(data){
+  LISTMAP = {};
+  ((data && data.lists) || []).filter(l => l.status === 'live').forEach(l => {
+    (l.companies || []).forEach(x => {
+      if (x.profile == null || x.profile === '') return;
+      (LISTMAP[String(x.profile)] = LISTMAP[String(x.profile)] || []).push({ id: l.id, name: l.name, ink: l.ink || '#8A3FF0' });
+    });
+  });
+}
+const ANCHOR_ICON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="5" r="2.2"/><path d="M12 7.2V21"/><path d="M8 11h8"/><path d="M4.5 14.5a7.5 7.5 0 0 0 15 0"/></svg>';
+function listBadges(c){
+  const ls = LISTMAP[String(c.n)];
+  if (!ls) return '';
+  return ls.map(l => `<span class="lb" style="--ink:${esc(l.ink)}" title="Featured in AIRadar's ${esc(l.name)}">${l.id.startsWith('anchor') ? ANCHOR_ICON : ''}${esc(l.name)}</span>`).join('');
+}
+
+buildListMap(LISTS_DATA);
+
 function render(list){
   // Unfiltered, the directory opens short so the sections below stay reachable.
   if (!state.shown) state.shown = gridCols() * ROWS_FIRST;
@@ -436,7 +460,7 @@ function render(list){
     <button class="card" data-n="${c.n}">
       <div class="sig">#${pad(c.seq)} ${c.edition ? `<span class="edb" title="Weekly edition ${pad2(c.edition)}" aria-label="Weekly edition ${pad2(c.edition)}">E${pad2(c.edition)}</span>` : ''} ${acqBadge(c)}<span class="d">${esc(c.date)}</span></div>
       <h4>${esc(c.name)}</h4>
-      <div class="tag-line"><span class="tag-sector" data-sector="${esc(c.sector)}">${esc(c.sector)}</span>${c.founded ? `<span class="est">Est. ${c.founded}</span>` : ''}</div>
+      <div class="tag-line">${listBadges(c)}<span class="tag-sector" data-sector="${esc(c.sector)}">${esc(c.sector)}</span>${c.founded ? `<span class="est">Est. ${c.founded}</span>` : ''}</div>
       <div class="founders">${esc(c.founders)}</div>
       <div class="snip">${esc(c.snippet)}</div>
       <span class="read">READ →</span>
@@ -468,27 +492,68 @@ grid.addEventListener('click', e => {
   if (c) openCompany(c, card);
 });
 
-// Opens a write-up from its data, so it works even when the card is not on screen
+// Opens a write-up from its data, so it works even when the card is not on screen.
+// One short animation on the modal itself (no copies, no hand-offs): it tilts up to
+// face the reader, a radar sweep crosses the dark header, and the stamp lands.
+const RM = matchMedia('(prefers-reduced-motion: reduce)');
+let closing = false;
+function stampSVG(c){
+  return `<svg class="m-stamp" viewBox="0 0 100 100" aria-hidden="true">
+  <defs><path id="m-sp" d="M50 50 m-38 0 a38 38 0 1 1 76 0 a38 38 0 1 1 -76 0"/></defs>
+  <circle cx="50" cy="50" r="46" fill="none" stroke="currentColor" stroke-width="2"/>
+  <circle cx="50" cy="50" r="30" fill="none" stroke="currentColor" stroke-width="1" stroke-dasharray="3 3"/>
+  <circle cx="50" cy="50" r="16" fill="none" stroke="currentColor" stroke-width="1"/>
+  <path d="M50 50 L50 20" stroke="currentColor" stroke-width="1.5"/><circle cx="61" cy="40" r="3" fill="currentColor"/>
+  <text font-family="Geist Mono,monospace" font-size="8.5" letter-spacing="2.2" fill="currentColor"><textPath href="#m-sp">ON THE RADAR · #${pad(c.seq)} · AIRADAR ·</textPath></text></svg>`;
+}
+
 function openCompany(c, from){
   lastFocus = from || document.activeElement;
   document.getElementById('m-sig').textContent = `// #${pad(c.seq)} · ${c.date}`;
   document.getElementById('m-title').textContent = c.name;
   document.getElementById('m-meta').innerHTML =
     `Founded by ${esc(c.founders)}` + (c.site ? ` · <a href="${esc(/^https?:\/\//.test(c.site) ? c.site : 'https://'+c.site)}" target="_blank" rel="noopener">Visit website ↗</a>` : '') +
-    `<div class="tag-row"><span class="tag-radar">// RADAR</span><span class="tag-sector" data-sector="${esc(c.sector)}">${esc(c.sector)}</span>${acqBadge(c)}${c.founded ? `<span class="est">Est. ${c.founded}</span>` : ''}</div>`;
+    `<div class="tag-row"><span class="tag-radar">// RADAR</span>${listBadges(c)}<span class="tag-sector" data-sector="${esc(c.sector)}">${esc(c.sector)}</span>${acqBadge(c)}${c.founded ? `<span class="est">Est. ${c.founded}</span>` : ''}</div>`;
   document.getElementById('m-body').innerHTML =
     esc(c.post.trim()).replace(/(#[A-Za-z0-9_]+)/g, '<span class="hash">$1</span>') + editionBlock(c);
+
+  const modal = overlay.querySelector('.modal');
+  const head = overlay.querySelector('.modal-head');
+  head.querySelectorAll('.m-stamp,.m-sweep').forEach(n => n.remove());
+  head.insertAdjacentHTML('beforeend', stampSVG(c) + '<span class="m-sweep" aria-hidden="true"></span>');
+
+  modal.getAnimations().forEach(x => x.cancel());
+  closing = false;
+  overlay.classList.remove('shut');
+  overlay.scrollTop = 0;
   overlay.classList.add('open');
   document.body.style.overflow = 'hidden';
-  document.getElementById('close').focus();
+  if (!RM.matches){
+    modal.animate([
+      { opacity: 0, transform: 'perspective(1200px) rotateX(10deg) translateY(24px) scale(.97)' },
+      { opacity: 1, transform: 'none' }
+    ], { duration: 340, easing: 'cubic-bezier(.2,.8,.2,1)' });
+  }
+  document.getElementById('close').focus({ preventScroll: true });
 }
 
-function closeModal(){
-  overlay.classList.remove('open');
-  document.body.style.overflow = '';
-  if (lastFocus) lastFocus.focus();
+function closeModal(instant){
+  if (!overlay.classList.contains('open') || closing) return;
+  const modal = overlay.querySelector('.modal');
+  const finish = () => {
+    closing = false;
+    overlay.classList.remove('open', 'shut');
+    document.body.style.overflow = '';
+    if (lastFocus && !instant) lastFocus.focus({ preventScroll: true });
+  };
+  modal.getAnimations().forEach(x => x.cancel());
+  if (instant || RM.matches) return finish();
+  closing = true;
+  overlay.classList.add('shut');
+  modal.animate([{ opacity: 1, transform: 'none' }, { opacity: 0, transform: 'translateY(12px) scale(.98)' }],
+    { duration: 160, easing: 'ease-in', fill: 'forwards' }).finished.then(finish, finish);
 }
-document.getElementById('close').addEventListener('click', closeModal);
+document.getElementById('close').addEventListener('click', () => closeModal());
 overlay.addEventListener('click', e => { if (e.target === overlay) closeModal(); });
 document.addEventListener('keydown', e => { if (e.key === 'Escape' && overlay.classList.contains('open')) closeModal(); });
 
@@ -511,7 +576,7 @@ document.addEventListener('click', ev => {
   const j = ev.target.closest('[data-jump]');
   if (!j) return;
   ev.preventDefault();
-  if (overlay.classList.contains('open')) closeModal();
+  if (overlay.classList.contains('open')) closeModal(true);
   openByN(j.dataset.jump);
 });
 
@@ -641,7 +706,7 @@ init();
       <div class="pd-sig">// #${pad(c.seq)} · ${esc(c.date)}</div>
       <h3 class="pd-name">${esc(c.name)}</h3>
       <div class="pd-meta">Founded by ${esc(c.founders)}${c.site ? ` · <a href="${esc(site)}" target="_blank" rel="noopener">Visit website ↗</a>` : ''}</div>
-      <div class="pd-tags"><span class="pi-sector">${esc(c.sector)}</span>${acqTag(c)}${c.founded ? `<span class="est">Est. ${c.founded}</span>` : ''}</div>
+      <div class="pd-tags">${listBadges(c)}<span class="pi-sector">${esc(c.sector)}</span>${acqTag(c)}${c.founded ? `<span class="est">Est. ${c.founded}</span>` : ''}</div>
       <div class="pd-post">${esc(c.post).replace(/(#[A-Za-z0-9_]+)/g, '<span class="hash">$1</span>')}</div>`;
     detail.hidden = false;
     body.scrollTop = 0;
