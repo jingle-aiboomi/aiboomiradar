@@ -448,6 +448,8 @@ function listBadges(c){
   if (!ls) return '';
   return ls.map(l => `<span class="lb" style="--ink:${esc(l.ink)}" title="Featured in AIRadar's ${esc(l.name)}">${l.id.startsWith('anchor') ? ANCHOR_ICON : ''}${esc(l.name)}</span>`).join('');
 }
+window.listBadges = listBadges; // palette lives outside boot(), so expose this
+
 
 buildListMap(LISTS_DATA);
 
@@ -706,7 +708,7 @@ init();
       <div class="pd-sig">// #${pad(c.seq)} · ${esc(c.date)}</div>
       <h3 class="pd-name">${esc(c.name)}</h3>
       <div class="pd-meta">Founded by ${esc(c.founders)}${c.site ? ` · <a href="${esc(site)}" target="_blank" rel="noopener">Visit website ↗</a>` : ''}</div>
-      <div class="pd-tags">${listBadges(c)}<span class="pi-sector">${esc(c.sector)}</span>${acqTag(c)}${c.founded ? `<span class="est">Est. ${c.founded}</span>` : ''}</div>
+      <div class="pd-tags">${window.listBadges ? window.listBadges(c) : ''}<span class="pi-sector">${esc(c.sector)}</span>${acqTag(c)}${c.founded ? `<span class="est">Est. ${c.founded}</span>` : ''}</div>
       <div class="pd-post">${esc(c.post).replace(/(#[A-Za-z0-9_]+)/g, '<span class="hash">$1</span>')}</div>`;
     detail.hidden = false;
     body.scrollTop = 0;
