@@ -326,29 +326,325 @@
   {
    "id": "emerging-30",
    "name": "Emerging 30",
-   "status": "soon",
+   "status": "live",
    "ink": "#00A33A",
    "tagline": "India's AI-native companies to watch",
-   "intro": "Emerging 30 picks young AI-native software companies from India, founded in 2024 or later and mostly at pre-seed or seed, that already show a signal of what they could become.",
+   "intro": "Emerging 30 brings together young AI-native companies from India, almost all of which have raised their first institutional money, and all of which already show a signal of what they could become. Most are less than three years old, and most are at seed.",
    "criteria": [
-    "Founded in 2024 or later",
-    "AI-native software, in any sector",
-    "Pre-seed or seed, with a few young Series A exceptions",
-    "Built from India, for the world",
-    "A notable investor, early revenue or fast user growth"
+    "Founded in 2022 or later (Soket AI Labs, founded in 2019, is the one exception)",
+    "AI is the product, not a feature added later",
+    "Raised at pre-seed, seed, pre-Series A or Series A (at max)",
+    "Indian founders, with the core product and engineering team in India",
+    "At least one public signal of potential: a notable investor, early revenue, named customers or fast user growth"
    ],
-   "edition": "Edition 01",
-   "next": "",
+   "edition": "Edition 01 · H2 2026",
+   "next": "Next edition: mid-2027",
    "stamp": {
     "word": "EMERGING",
     "line1": "INDIA'S AI-NATIVE",
     "line2": "COMPANIES TO WATCH",
-    "edition": "EDITION 01",
+    "edition": "EDITION 01 · H2 2026",
     "glyph": "sprout",
     "seed": 11
    },
-   "companies": [],
-   "heroInk": "#00E64A"
+   "companies": [
+    {
+     "name": "Adopt AI",
+     "founders": "Deepak Anchala, Rahul Bhattacharya, Anirudh Badam",
+     "founded": 2024,
+     "sector": "Finance AI",
+     "base": "San Jose · Bengaluru",
+     "about": "Adopt AI runs agentic accounting: its agents reconcile, match and prepare the books end to end, with an audit trail behind every figure. The founders earlier built Slintel, acquired by 6sense, and raised a $6M seed led by Elevation Capital in 2025.",
+     "profile": 160,
+     "site": "https://www.adopt.ai/"
+    },
+    {
+     "name": "Aqqrue",
+     "founders": "Surya Suresh, Jugal Choksi, Ashfakh Rithu",
+     "founded": 2025,
+     "sector": "Accounting AI",
+     "base": "San Francisco · India",
+     "about": "Aqqrue is an AI work studio for accounting firms. Its agents handle bookkeeping, month-end close and cleanups, so CPA firms can take on more clients without adding headcount.",
+     "profile": 110,
+     "site": "https://aqqrue.com/"
+    },
+    {
+     "name": "Arrowhead",
+     "founders": "Devyani Gupta, Vengadanathan Srinivasan",
+     "founded": 2022,
+     "sector": "Voice AI",
+     "base": "Bengaluru",
+     "about": "Arrowhead builds voice agents that run long sales and support calls for banks, NBFCs and fintechs. It is live with lenders including Axis Bank and Kissht, and raised a $3M seed led by Stellaris in 2026.",
+     "profile": 71,
+     "site": "https://arrowhead.ai/"
+    },
+    {
+     "name": "August AI",
+     "founders": "Anuruddh Mishra",
+     "founded": 2022,
+     "sector": "Healthcare AI",
+     "base": "Bengaluru · US",
+     "about": "August is an AI health companion that explains symptoms, prescriptions and lab reports, and in the US it can now book appointments and dispute bills. It says it has helped 10 million people understand their health, backed by Accel and Peak XV.",
+     "profile": 105,
+     "site": "https://www.meetaugust.ai/"
+    },
+    {
+     "name": "BioStack",
+     "founders": "Sanat Mishra, Parth Patwa",
+     "founded": 2025,
+     "sector": "Healthcare AI",
+     "base": "San Francisco · India",
+     "about": "BioStack turns hospital records into training data and test environments for medical AI, with more than 100 million de-identified records across four countries. It raised a $9.5M seed led by Peak XV in 2026.",
+     "site": "https://www.getbiostack.com/"
+    },
+    {
+     "name": "Bolna",
+     "founders": "Maitreya Wagh, Prateek Sachan",
+     "founded": 2024,
+     "sector": "Voice AI",
+     "base": "Bengaluru",
+     "about": "Bolna is a platform to build, run and monitor voice agents in more than ten Indian languages. It handles over 200,000 calls a day and raised a $6.3M seed led by General Catalyst in 2026.",
+     "profile": 165,
+     "site": "https://www.bolna.ai/"
+    },
+    {
+     "name": "Bridgetown Research",
+     "founders": "Harsh Sahai",
+     "founded": 2023,
+     "sector": "Research AI",
+     "base": "Seattle · India",
+     "about": "Bridgetown Research builds AI agents for business research and diligence, including voice agents that interview industry experts. Private equity and venture firms use it to screen deals, and it raised a $19M Series A led by Lightspeed and Accel.",
+     "profile": 40,
+     "site": "https://www.bridgetownresearch.com/"
+    },
+    {
+     "name": "Coral AI",
+     "founders": "Ajay Shrihari, Aniket Mohanty",
+     "founded": 2024,
+     "sector": "Healthcare AI",
+     "base": "New York · Bengaluru",
+     "about": "Coral automates the back office of US healthcare: faxes, referrals, intake, eligibility checks and prior authorisations. It raised $12.5M led by Lightspeed and Z47 in 2026.",
+     "profile": 136,
+     "site": "https://www.trycoral.ai/"
+    },
+    {
+     "name": "Curium",
+     "founders": "Ameet Deshpande, Vishvak Murahari, Karthik Narasimhan",
+     "founded": 2025,
+     "sector": "Marketing AI",
+     "base": "San Francisco · Bengaluru",
+     "about": "Curium measures how often brands are cited in answers from ChatGPT, Gemini and Claude, then creates content to raise that share. Its founders coined the term generative engine optimisation in a 2023 research paper, and it raised a $9M seed led by General Catalyst and Nexus.",
+     "site": "https://www.curium.ai/"
+    },
+    {
+     "name": "Dextr AI",
+     "founders": "Sajid Shariff, Scott Arnold",
+     "founded": 2025,
+     "sector": "Hospitality AI",
+     "base": "San Francisco · India",
+     "about": "Dextr builds AI agents for hotels that handle reservations, guest requests and back-office work. It runs more than a million interactions a month across hundreds of properties and raised a $6.7M seed led by Elevation Capital.",
+     "site": "https://dextr.ai/"
+    },
+    {
+     "name": "Gushwork",
+     "founders": "Nayrhit Bhattacharya, Adithya Venkatesh",
+     "founded": 2023,
+     "sector": "Marketing AI",
+     "base": "New York · Bengaluru",
+     "about": "Gushwork's AI marketing agents help small businesses and manufacturers get found and cited in AI search. It reached about $1.5M in ARR within three months of launching that product and raised a $9M seed in 2026.",
+     "profile": 41,
+     "site": "https://www.gushwork.ai/"
+    },
+    {
+     "name": "kim.cc",
+     "founders": "Sachin Jaiswal, Phani Yedavilli, Kaushik Barodiya",
+     "founded": 2023,
+     "sector": "Commerce AI",
+     "base": "New York · India",
+     "about": "kim.cc runs customer support for e-commerce brands with AI agents and human review working together. It supports more than 200 brands and raised an institutional round led by Stellaris in 2026.",
+     "profile": 115,
+     "site": "https://kim.cc/"
+    },
+    {
+     "name": "Lucio",
+     "founders": "Vasu Aggarwal, Darsan Guruvayurappan",
+     "founded": 2022,
+     "sector": "Legal AI",
+     "base": "Bengaluru · New York",
+     "about": "Lucio is an AI workspace for lawyers covering research, drafting, review and due diligence, with a source behind every answer. More than 250 client organisations use it, and it opened a New York office in 2026.",
+     "profile": 173,
+     "site": "https://www.lucioai.com/"
+    },
+    {
+     "name": "Matiks",
+     "founders": "Sudhanshu Bhatia, Mohan Kumar, Sushant Timmapur",
+     "founded": 2024,
+     "sector": "Consumer AI",
+     "base": "Bengaluru",
+     "about": "Matiks is a social platform for math, logic and brain games that is now adding AI game creation. Daily users grew from about 22,000 to more than 300,000 in 2026, and it raised $10M led by General Catalyst.",
+     "profile": 185,
+     "site": "https://matiks.com/"
+    },
+    {
+     "name": "Metaforms",
+     "founders": "Akshat Tyagi, Arjun Santhoshkumar",
+     "founded": 2023,
+     "sector": "Research AI",
+     "base": "Bengaluru · San Francisco",
+     "about": "Metaforms builds AI agents that run survey programming, data processing and bidding for market research agencies. It raised a $9M Series A led by Peak XV in 2025.",
+     "profile": 68,
+     "site": "https://www.metaforms.ai/"
+    },
+    {
+     "name": "NeoSapien",
+     "founders": "Dhananjay Yadav, Aryan Yadav",
+     "founded": 2024,
+     "sector": "Consumer AI",
+     "base": "Bengaluru",
+     "about": "NeoSapien makes Neo 1, a wearable that turns your conversations into notes, reminders and a searchable memory. It sells in India and, since 2026, in the US.",
+     "profile": 182,
+     "site": "https://neosapien.ai/"
+    },
+    {
+     "name": "PipeShift",
+     "founders": "Arko Chattopadhyay, Enrique Ferrao, Pranav Reddy",
+     "founded": 2024,
+     "sector": "AI infrastructure",
+     "base": "San Francisco · Bengaluru",
+     "about": "PipeShift gives companies the infrastructure to fine-tune and run open-source models in production. It is a Y Combinator company and raised a $2.5M seed in 2025.",
+     "profile": 18,
+     "site": "https://pipeshift.com/"
+    },
+    {
+     "name": "Pramaana Labs",
+     "founders": "Ranjan Rajagopalan, Krishnan Raghavan, Sanjay Ganapathy",
+     "founded": 2025,
+     "sector": "AI infrastructure",
+     "base": "Palo Alto · Bengaluru",
+     "about": "Pramaana Labs builds a verification layer that makes AI answers provable in regulated work, starting with tax. Its $27M seed, led by Khosla Ventures in 2026, is one of the largest Indian seed rounds this year.",
+     "profile": 88,
+     "site": "https://pramaanalabs.ai/"
+    },
+    {
+     "name": "ProLearn",
+     "founders": "Ravneet Singh",
+     "founded": 2026,
+     "sector": "Consumer AI",
+     "base": "Bengaluru",
+     "about": "ProLearn is an AI tutor for school students and exam aspirants that listens, explains and adapts to each learner. It was founded in 2026 and raised a ₹30 crore pre-seed round led by BEENEXT.",
+     "site": "https://prolearn.app/"
+    },
+    {
+     "name": "Refold AI",
+     "founders": "Jugal Anchalia, Abhishek Kumar",
+     "founded": 2023,
+     "sector": "AI infrastructure",
+     "base": "San Mateo · Bengaluru",
+     "about": "Refold builds AI agents that set up and maintain enterprise integrations across systems like SAP, Oracle and Workday. It has more than 30 paying enterprise customers and raised a $6.5M seed in 2025.",
+     "profile": 106,
+     "site": "https://www.refold.ai/"
+    },
+    {
+     "name": "Ringg AI",
+     "founders": "Siddharth Shankar Tripathi, Utkarsh Shukla, Kali Charan Vemuru",
+     "founded": 2023,
+     "sector": "Voice AI",
+     "base": "Bengaluru",
+     "about": "Ringg builds voice, WhatsApp and browser agents that run customer conversations and the work that follows them. It handles about 20 million call attempts a month for customers like CRED, Flipkart and Groww, and raised a $15.5M Series A.",
+     "site": "https://www.ringg.ai/"
+    },
+    {
+     "name": "rumik",
+     "founders": "Rohan Chaudhary",
+     "founded": 2024,
+     "sector": "Consumer AI",
+     "base": "Bengaluru",
+     "about": "rumik makes Ira, an emotionally aware AI companion that speaks Hinglish, Bangla and Marathi. It is backed by Elevation Capital and Info Edge.",
+     "profile": 111,
+     "site": "https://rumik.ai/"
+    },
+    {
+     "name": "Singulr AI",
+     "founders": "Shiv Agarwal, Abhijit Sharma",
+     "founded": 2023,
+     "sector": "AI security",
+     "base": "Palo Alto · India",
+     "about": "Singulr is a control plane that helps enterprises govern and secure the AI tools and agents they use. Its founders earlier built Arkin Net, acquired by VMware, and it raised a $10M seed co-led by Nexus and Dell Technologies Capital.",
+     "profile": 117,
+     "site": "https://singulr.ai/"
+    },
+    {
+     "name": "Soket AI Labs",
+     "founders": "Abhishek Upperwal, Mayank Singh",
+     "founded": 2019,
+     "sector": "Foundation models",
+     "base": "Bengaluru",
+     "about": "Soket builds open foundation models for Indian languages and released EKA-1 in 2026. It is building a larger model under the IndiaAI Mission and raised a $27M seed in 2026.",
+     "profile": 96,
+     "site": "https://soket.ai/"
+    },
+    {
+     "name": "Supa",
+     "founders": "Samyukktha T.",
+     "founded": 2025,
+     "sector": "Healthcare AI",
+     "base": "San Francisco · Bengaluru",
+     "about": "Supa builds ambient agents for behavioral health operations. Its AI agents run the front desk, documentation and billing on top of the software a practice already uses.",
+     "profile": 123,
+     "site": "https://heysupa.com/"
+    },
+    {
+     "name": "SuperLiving",
+     "founders": "Manavdeep Singh Grover, Gurjot Kaur",
+     "founded": 2025,
+     "sector": "Consumer AI",
+     "base": "Bengaluru",
+     "about": "SuperLiving is a round-the-clock AI health and wellness companion built for people in smaller Indian cities. It has more than 2 lakh paying users and raised a $7M Series A led by Lightspeed in 2026.",
+     "profile": 190,
+     "site": "https://www.superliving.app/"
+    },
+    {
+     "name": "Synthio Labs",
+     "founders": "Supreet Deshpande, Sahitya Sridhar, Rajashekar Vasantha",
+     "founded": 2024,
+     "sector": "Healthcare AI",
+     "base": "San Francisco · India",
+     "about": "Synthio Labs builds clinical-grade voice AI that pharma companies use to engage doctors and patients. Top-10 global pharma companies are early users, and it raised a $5M seed led by Elevation Capital.",
+     "site": "https://synthiolabs.com/"
+    },
+    {
+     "name": "Thesys",
+     "founders": "Rabi Shanker Guha, Parikshit Deshmukh",
+     "founded": 2024,
+     "sector": "AI infrastructure",
+     "base": "San Francisco · Bengaluru",
+     "about": "Thesys builds generative UI, which lets AI apps answer with live interfaces instead of plain text. It raised a $4M seed led by Together Fund.",
+     "profile": 25,
+     "site": "https://www.thesys.dev/"
+    },
+    {
+     "name": "Trupeer",
+     "founders": "Shivali Goyal, Pritish Gupta",
+     "founded": 2025,
+     "sector": "Video AI",
+     "base": "Bengaluru",
+     "about": "Trupeer turns rough screen recordings into polished product videos and step-by-step guides. Thousands of teams use it, and it raised a $3M seed led by RTP Global in 2025.",
+     "profile": 101,
+     "site": "https://www.trupeer.ai/"
+    },
+    {
+     "name": "Zoca",
+     "founders": "Ashish Verma, Robin Chauhan",
+     "founded": 2024,
+     "sector": "Marketing AI",
+     "base": "US · Bengaluru",
+     "about": "Zoca's AI agents run marketing and bookings for local beauty and wellness businesses. It works with more than 1,000 businesses and raised $6M led by Accel in 2025.",
+     "profile": 70,
+     "site": "https://zoca.com/"
+    }
+   ],
+   "heroInk": "#00E64A",
+   "featured": true
   },
   {
    "id": "deeptech-30",

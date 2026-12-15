@@ -104,8 +104,10 @@ function stampSVG(list, opts){
     if (strip && shown.length){
       var stripHTML = '<span class="hl-label">// THE 30 LISTS</span>' + shown.map(function(l){
         var glyph = '<svg viewBox="-40 -40 80 80" aria-hidden="true" style="color:currentColor">' + (STAMP_GLYPHS[(l.stamp || {}).glyph] || STAMP_GLYPHS.anchor) + '</svg>';
+        // "New" goes on the featured list only (the newest launch); with no featured list, every live list gets it
+        var isNew = l.featured || !LISTS.some(function(x){ return x.featured && x.status === 'live'; });
         if (l.status === 'live')
-          return '<a class="hl-chip is-live" href="#lists" data-list="' + esc(l.id) + '">' + glyph + '<span>' + esc(l.name) + '</span><em>New</em></a>';
+          return '<a class="hl-chip is-live" href="#lists" data-list="' + esc(l.id) + '">' + glyph + '<span>' + esc(l.name) + '</span>' + (isNew ? '<em>New</em>' : '') + '</a>';
         return '<span class="hl-chip is-soon">' + glyph + '<span>' + esc(l.name) + '</span><em>Soon</em></span>';
       }).join('');
       if (strip.innerHTML !== stripHTML) strip.innerHTML = stripHTML;   // baked in at build when unchanged
@@ -114,7 +116,7 @@ function stampSVG(list, opts){
     var btn = document.getElementById('hero-lists-btn');
     if (btn && live.length){
       btn.textContent = 'Explore ' + (live.length > 1 ? 'the lists' : live[0].name) + ' \u2193';
-      btn.setAttribute('data-list', live[0].id); btn.hidden = false;
+      btn.setAttribute('data-list', (live[featuredIndex()] || live[0]).id); btn.hidden = false;
     }
     renderRings();
     document.querySelectorAll('[data-list]').forEach(function(el){
@@ -322,6 +324,9 @@ function stampSVG(list, opts){
     });
   }
 
+  // the list marked "featured" in lists.json (usually the newest launch) is the one the section opens on
+  function featuredIndex(){ var f = live.findIndex(function(l){ return l.featured; }); return f > -1 ? f : 0; }
+
   function start(data){
     LISTS = (data && data.lists) || [];
     live = LISTS.filter(function(l){ return l.status === 'live' && (l.companies || []).length; });
@@ -332,6 +337,7 @@ function stampSVG(list, opts){
     // open straight onto a list from a link such as /#lists/emerging-30 (old -25 links still work)
     var m = location.hash.match(/^#lists\/([\w-]+)/);
     if (m){ var want = m[1].replace(/-25$/, '-30'); var j = live.findIndex(function(l){ return l.id === want; }); if (j > 0) select(j, false); }
+    else if (featuredIndex() > 0) select(featuredIndex(), false);
     // the stamp lands the first time the section scrolls into view
     if ('IntersectionObserver' in window){
       var io = new IntersectionObserver(function(es){

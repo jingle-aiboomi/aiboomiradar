@@ -68,7 +68,7 @@ try {
       const strip = '<span class="hl-label">// THE 30 LISTS</span>' + lists.map(l => {
         const glyph = '<svg viewBox="-40 -40 80 80" aria-hidden="true" style="color:currentColor">' + (GLY[(l.stamp || {}).glyph] || GLY.anchor) + '</svg>';
         return l.status === 'live'
-          ? '<a class="hl-chip is-live" href="#lists" data-list="' + esc(l.id) + '">' + glyph + '<span>' + esc(l.name) + '</span><em>New</em></a>'
+          ? '<a class="hl-chip is-live" href="#lists" data-list="' + esc(l.id) + '">' + glyph + '<span>' + esc(l.name) + '</span>' + ((l.featured || !live.some(x => x.featured)) ? '<em>New</em>' : '') + '</a>'
           : '<span class="hl-chip is-soon">' + glyph + '<span>' + esc(l.name) + '</span><em>Soon</em></span>';
       }).join('');
       html = html.replace(/<div class="hero-lists" id="hero-lists" hidden><\/div>/, '<div class="hero-lists" id="hero-lists">' + strip + '</div>');
@@ -76,7 +76,7 @@ try {
     if (live.length) {
       const label = 'Explore ' + (live.length > 1 ? 'the lists' : live[0].name) + ' \u2193';
       html = html.replace(/<a class="btn btn-line" href="#lists" id="hero-lists-btn" hidden>[^<]*<\/a>/,
-        '<a class="btn btn-line" href="#lists" id="hero-lists-btn" data-list="' + esc(live[0].id) + '">' + label + '</a>');
+        '<a class="btn btn-line" href="#lists" id="hero-lists-btn" data-list="' + esc((live.find(x => x.featured) || live[0]).id) + '">' + label + '</a>');
     }
     // rings of 30 marks around the radar, and the legend under it, drawn here so
     // the radar sits in its final place from the first frame (lists.js only wires them up)
