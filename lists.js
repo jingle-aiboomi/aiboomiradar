@@ -304,7 +304,7 @@ function stampSVG(list, opts){
   }
 
   function select(i, animate){
-    active = i; placeDeck(); renderList();
+    active = i; placeDeck(); renderList(); renderPosts();
     if (animate) hit();
   }
 
@@ -324,6 +324,76 @@ function stampSVG(list, opts){
     });
   }
 
+
+  /* ---------- the launch posts under the list: LinkedIn on the left, X on the right ----------
+     Both are the platforms' own embeds, so the text, reactions, reposts and comment counts stay live
+     and a click opens the post. They change with the list. Until an embed loads (or if a browser
+     blocks it), a plain card in the page's own style links to the post instead. */
+  var postsSeen = false, xReady = null, postsFor = null;
+  var canEmbed = (function(){ try { return window.top === window.self; } catch(e){ return false; } })();
+  function loadX(){
+    if (xReady) return xReady;
+    xReady = new Promise(function(res, rej){
+      if (window.twttr && window.twttr.widgets) return res(window.twttr);
+      var sc = document.createElement('script');
+      sc.src = 'https://platform.x.com/widgets.js'; sc.async = true; sc.charset = 'utf-8';
+      sc.onload = function(){ window.twttr && window.twttr.ready ? window.twttr.ready(res) : rej(); };
+      sc.onerror = rej;
+      document.head.appendChild(sc);
+    });
+    return xReady;
+  }
+  function fallback(label, text, href, excerpt){
+    return '<a class="ls-post-fallback" href="' + esc(href) + '" target="_blank" rel="noopener">' +
+      '<span class="ls-post-who"><img class="ls-post-av" src="assets/avinash.jpg" alt="" width="40" height="40" loading="lazy"><span><strong>Avinash Raghava</strong><small>CEO, AIBoomi</small></span></span>' +
+      (excerpt ? '<span class="ls-post-quote">' + esc(excerpt) + '</span>' : '') +
+      '<span>' + esc(text) + '</span><b>' + esc(label) + ' &#8599;</b></a>';
+  }
+  function renderPosts(){
+    var box = document.getElementById('ls-posts');
+    if (!box) return;
+    var l = live[active], p = l && l.posts;
+    if (!p || !(p.linkedin || p.x)){ box.hidden = true; postsFor = null; return; }
+    box.hidden = false; box.classList.toggle('is-cards', !canEmbed);
+    document.getElementById('ls-posts-date').textContent = p.date || '';
+    if (!postsSeen || postsFor === l.id) return;      // embeds load once the block is near the screen
+    postsFor = l.id;
+    var liUrl = 'https://www.linkedin.com/feed/update/' + p.linkedin + '/';
+    var xUrl = 'https://x.com/avinashraghava/status/' + p.x;
+    var li = document.getElementById('ls-li'), xb = document.getElementById('ls-x');
+    document.getElementById('ls-li-open').href = liUrl;
+    document.getElementById('ls-x-open').href = xUrl;
+    // LinkedIn
+    li.classList.remove('is-loaded');
+    li.innerHTML = fallback('Read on LinkedIn', 'See the reactions and comments on LinkedIn.', liUrl, p.excerpt);
+    // inside a preview frame (e.g. a review tool) the platforms refuse to embed, so keep the cards
+    if (!canEmbed){ xb.innerHTML = fallback('Read on X', 'See the likes, reposts and replies on X.', xUrl, p.excerpt); return; }
+    var fr = document.createElement('iframe');
+    fr.src = 'https://www.linkedin.com/embed/feed/update/' + p.linkedin + '?collapsed=1';
+    fr.title = l.name + ' launch post on LinkedIn'; fr.loading = 'lazy'; fr.setAttribute('allowfullscreen', '');
+    fr.addEventListener('load', function(){ li.classList.add('is-loaded'); });
+    li.appendChild(fr);
+    // X
+    xb.classList.remove('is-loaded');
+    xb.innerHTML = fallback('Read on X', 'See the likes, reposts and replies on X.', xUrl, p.excerpt);
+    var slot = document.createElement('div'); slot.className = 'ls-post-embed'; xb.appendChild(slot);
+    var want = l.id;
+    if (!canEmbed) return;
+    loadX().then(function(tw){
+      if (postsFor !== want) return;
+      return tw.widgets.createTweet(p.x, slot, { theme: 'dark', conversation: 'none', dnt: true, align: 'center' });
+    }).then(function(el){ if (el && postsFor === want) xb.classList.add('is-loaded'); }).catch(function(){});
+  }
+  function watchPosts(){
+    var box = document.getElementById('ls-posts');
+    if (!box) return;
+    var go = function(){ if (!postsSeen){ postsSeen = true; renderPosts(); } };
+    if ('IntersectionObserver' in window){
+      var io = new IntersectionObserver(function(es){ if (es.some(function(e){ return e.isIntersecting; })){ go(); io.disconnect(); } }, { rootMargin: '600px 0px' });
+      io.observe(box);
+    } else go();
+  }
+
   // the list marked "featured" in lists.json (usually the newest launch) is the one the section opens on
   function featuredIndex(){ var f = live.findIndex(function(l){ return l.featured; }); return f > -1 ? f : 0; }
 
@@ -332,7 +402,7 @@ function stampSVG(list, opts){
     live = LISTS.filter(function(l){ return l.status === 'live' && (l.companies || []).length; });
     if (!section) return;
     if (!live.length){ section.hidden = true; return; }
-    renderDeck(); renderSwitch(); renderList(); wireRows(); renderHero();
+    renderDeck(); renderSwitch(); renderList(); wireRows(); renderHero(); renderPosts(); watchPosts();
     section.hidden = false;
     // open straight onto a list from a link such as /#lists/emerging-30 (old -25 links still work)
     var m = location.hash.match(/^#lists\/([\w-]+)/);

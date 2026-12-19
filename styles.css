@@ -782,3 +782,45 @@ body{padding-top:38px}
 @keyframes arblink{0%,100%{opacity:1}50%{opacity:.25}}
 @keyframes arhalo{0%{transform:scale(.6);opacity:.6}100%{transform:scale(1.6);opacity:0}}
 @media (prefers-reduced-motion:reduce){.ar-blip,.ar-halo{animation:none}}
+
+/* ---------- launch posts under the lists: LinkedIn left, X right ---------- */
+.ls-posts{margin-top:var(--s16)}
+.ls-posts-eyebrow{margin-bottom:var(--s8)}
+.ls-posts-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--s8);align-items:start}
+.ls-post{margin:0;border:1px solid var(--n700);border-radius:14px;background:rgba(255,255,255,.02);overflow:hidden}
+.ls-post-cap{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 16px;border-bottom:1px solid var(--n700);font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--n300)}
+.ls-post-src{display:inline-flex;align-items:center;gap:8px;color:#fff}
+.ls-post-open{color:var(--green);text-decoration:none}
+.ls-post-open:hover{color:#fff}
+.ls-post-open:focus-visible{outline:2px solid var(--green);outline-offset:3px}
+.ls-post-frame{position:relative;min-height:560px;display:flex;justify-content:center;padding:16px}
+.ls-post-frame.is-light{background:#F2EFE6}
+.ls-post-frame iframe{display:block;width:100%;max-width:504px;height:620px;border:0;border-radius:10px;background:#fff}
+.ls-post-frame .twitter-tweet,.ls-post-frame > div > iframe{margin:0 auto !important}
+.ls-post-frame > .ls-post-embed{width:100%;max-width:550px}
+/* shown until the embed loads, and kept if a browser blocks it */
+.ls-post-fallback{position:absolute;inset:16px;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:14px;padding:28px;border-radius:10px;border:1px dashed var(--n700);color:var(--n300);font-family:var(--serif);font-size:16px;line-height:1.5;text-decoration:none;transition:opacity .25s}
+.is-light .ls-post-fallback{color:#4a463e;border-color:rgba(0,0,0,.18)}
+.ls-post-fallback b{font-family:var(--mono);font-weight:500;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--green)}
+.is-light .ls-post-fallback b{color:#2f7d3c}
+.ls-post-frame.is-loaded .ls-post-fallback{opacity:0;pointer-events:none}
+@media (max-width:1024px){
+  .ls-posts-grid{grid-template-columns:1fr}
+  .ls-post-frame{min-height:480px;padding:12px}
+}
+.ls-post-fallback{justify-content:flex-start}
+.ls-post-who{display:flex;align-items:center;gap:12px;font-family:var(--sans,inherit)}
+.ls-post-who strong{display:block;font-size:15px;color:#fff;font-weight:600}
+.is-light .ls-post-who strong{color:#15121F}
+.ls-post-who small{display:block;font-family:var(--mono);font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--n300)}
+.is-light .ls-post-who small{color:#6d6a63}
+.ls-post-av{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:var(--green);color:#000;font-family:var(--mono);font-size:12px;font-weight:600}
+.ls-post-quote{font-size:20px;line-height:1.45;color:#fff}
+.is-light .ls-post-quote{color:#15121F}
+.ls-posts.is-cards .ls-post-frame{min-height:300px}
+.ls-post-av{object-fit:cover;display:block;flex:0 0 40px;background:var(--n700)}
+/* real posts: both cards the same height, LinkedIn's post centred on its cream panel */
+.ls-posts-grid{align-items:stretch}
+.ls-post{display:flex;flex-direction:column}
+.ls-post-frame{flex:1;align-items:center}
+.ls-post-frame iframe{height:660px}
